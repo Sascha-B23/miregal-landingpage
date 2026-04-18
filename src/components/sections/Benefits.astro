@@ -1,0 +1,66 @@
+---
+const tiles = [
+  {
+    titleDe: 'Für zwei gebaut',
+    titleEn: 'Built for two',
+    descDe: 'Gemeinsamer Posteingang, Match-Flow, ein Ergebnis. Kein Solo-Tool für Power-User.',
+    descEn: 'Shared inbox, match flow, one outcome. Not a solo tool for power users.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  },
+  {
+    titleDe: 'Jedes Rezept, überall',
+    titleEn: 'Any recipe, anywhere',
+    descDe: 'Instagram Reels, TikTok, Screenshots, Links — alles wird zum strukturierten Rezept.',
+    descEn: 'Instagram Reels, TikTok, screenshots, links — everything becomes a structured recipe.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+  },
+  {
+    titleDe: 'Kein Setup, keine Komplexität',
+    titleEn: 'No setup, no complexity',
+    descDe: 'Keine Diätprofile, kein Vorratsmanagement, kein Kalorien-Tracking. Ein klarer Loop.',
+    descEn: 'No diet profiles, no pantry inventory, no calorie tracking. One clear loop.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
+  },
+  {
+    titleDe: 'Eine Liste, keine Duplikate',
+    titleEn: 'One list, no duplicates',
+    descDe: 'KI-generierte Einkaufsliste mit einem Tipp. Zusammengeführt, sortiert, fertig.',
+    descEn: 'AI-generated grocery list in one tap. Merged, sorted, done.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="m19 10-4 4"/><path d="m15 10 4 4"/></svg>`,
+  },
+];
+---
+
+<section class="bg-[var(--color-bg)] py-16 md:py-20 lg:py-24" aria-labelledby="benefits-heading">
+  <div class="mx-auto max-w-[var(--container-max-width)] px-5 md:px-10">
+
+    <!-- Eyebrow + Title -->
+    <div class="reveal mb-12 text-center md:mb-16">
+      <p class="mb-3 font-[var(--font-family-body)] text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-primary)] md:text-[13px]">
+        <span data-de="Warum MirEgal?" data-en="Why MirEgal?">Warum MirEgal?</span>
+      </p>
+      <h2 id="benefits-heading" class="font-[var(--font-family-display)] text-2xl font-semibold leading-[1.2] tracking-[-.01em] text-[var(--color-text-primary)] md:text-[2.25rem]">
+        <span data-de="Weniger App. Mehr Abendessen." data-en="Less app. More dinner.">Weniger App. Mehr Abendessen.</span>
+      </h2>
+    </div>
+
+    <!-- Benefit tiles grid -->
+    <div class="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:gap-6">
+      {tiles.map((tile, i) => (
+        <div class="reveal rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-md)] md:p-8" style={`animation-delay: ${i * 80}ms`}>
+
+          <!-- Icon -->
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary-light)] text-[var(--color-primary)]" set:html={tile.icon} />
+
+          <h3 class="mb-2 font-[var(--font-family-display)] text-lg font-semibold text-[var(--color-text-primary)] md:text-xl">
+            <span data-de={tile.titleDe} data-en={tile.titleEn}>{tile.titleDe}</span>
+          </h3>
+
+          <p class="font-[var(--font-family-body)] text-base leading-relaxed text-[var(--color-text-secondary)]">
+            <span data-de={tile.descDe} data-en={tile.descEn}>{tile.descDe}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

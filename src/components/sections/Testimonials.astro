@@ -1,0 +1,54 @@
+---
+const testimonials = [
+  {
+    quoteDe: '„Wir haben aufgehört, jede Woche 20 Minuten darüber zu reden, was wir essen wollen. Jetzt swipen wir kurz durch und fertig."',
+    quoteEn: '"We stopped spending 20 minutes every week discussing what to eat. Now we swipe through quickly and we\'re done."',
+    attribution: 'A. & T., München',
+    initials: 'AT',
+  },
+  {
+    quoteDe: '„Wir haben früher mehr Zeit mit dem Entscheiden als mit dem Kochen verbracht. MirEgal hat eine 20-Minuten-Verhandlung in einen 2-Minuten-Swipe verwandelt."',
+    quoteEn: '"We used to spend more time deciding what to eat than actually cooking. MirEgal turned a 20-minute negotiation into a 2-minute swipe."',
+    attribution: 'J. & S., Berlin',
+    initials: 'JS',
+  },
+];
+---
+
+<section class="bg-[var(--color-bg-alt)] py-16 md:py-20 lg:py-24" aria-labelledby="testimonials-heading">
+  <div class="mx-auto max-w-[var(--container-max-width)] px-5 md:px-10">
+
+    <!-- Eyebrow + Title -->
+    <div class="reveal mb-12 text-center md:mb-16">
+      <p class="mb-3 font-[var(--font-family-body)] text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-primary)] md:text-[13px]">
+        <span data-de="Was Paare sagen" data-en="What Couples Say">Was Paare sagen</span>
+      </p>
+      <h2 id="testimonials-heading" class="sr-only">Testimonials</h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+      {testimonials.map((t, i) => (
+        <blockquote class="reveal-fade relative rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-md)] transition-shadow duration-200 ease-out hover:shadow-[var(--shadow-lg)] md:p-8" style={`animation-delay: ${i * 100}ms`}>
+
+          <!-- Decorative quote mark -->
+          <span class="pointer-events-none absolute top-4 left-5 font-[var(--font-family-display)] text-6xl leading-none text-[var(--color-primary)] opacity-20 select-none md:top-5 md:left-6 md:text-7xl" aria-hidden="true">"</span>
+
+          <p class="relative z-10 pt-8 font-[var(--font-family-body)] text-lg italic leading-relaxed text-[var(--color-text-primary)] md:pt-10 md:text-xl">
+            <span data-de={t.quoteDe} data-en={t.quoteEn}>{t.quoteDe}</span>
+          </p>
+
+          <footer class="mt-5 flex items-center gap-3">
+            <!-- Avatar placeholder -->
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-alt)] font-[var(--font-family-body)] text-sm font-bold text-[var(--color-text-secondary)]">
+              {t.initials}
+            </div>
+            <cite class="font-[var(--font-family-body)] text-sm not-italic text-[var(--color-text-muted)]">
+              {t.attribution}
+            </cite>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,17 +1,27 @@
 ---
-
+import Layout from '../layouts/Layout.astro'
+import NavBar from '../components/sections/NavBar.astro'
+import Hero from '../components/sections/Hero.astro'
+import Problem from '../components/sections/Problem.astro'
+import HowItWorks from '../components/sections/HowItWorks.astro'
+import Benefits from '../components/sections/Benefits.astro'
+import Testimonials from '../components/sections/Testimonials.astro'
+import CtaSection from '../components/sections/CtaSection.astro'
+import Footer from '../components/sections/Footer.astro'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="MirEgal – Rezept-Planer für Paare"
+  description="Rezepte sammeln, gemeinsam entscheiden, eine Einkaufsliste. MirEgal macht Schluss mit dem täglichen Was essen wir?"
+>
+  <NavBar />
+  <main>
+    <Hero />
+    <Problem />
+    <HowItWorks />
+    <Benefits />
+    <Testimonials />
+    <CtaSection />
+  </main>
+  <Footer />
+</Layout>

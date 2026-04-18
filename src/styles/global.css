@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* --- Base resets --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  line-height: var(--line-height-normal);
+}
+
+/* --- Scroll reveal animation --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.revealed {
+  animation: fadeInUp var(--duration-slow) var(--easing-default) forwards;
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-fade.revealed {
+  animation: fadeIn 500ms var(--easing-default) forwards;
+}
+
+/* Hero entrance animations */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp var(--duration-slower) var(--easing-default) forwards;
+}
+
+.hero-animate-delay-1 { animation-delay: 120ms; }
+.hero-animate-delay-2 { animation-delay: 240ms; }
+
+.hero-mockup-animate {
+  opacity: 0;
+  transform: scale(0.96);
+  animation: fadeInScale var(--duration-page) var(--easing-default) forwards;
+  animation-delay: 100ms;
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-fade,
+  .hero-animate,
+  .hero-mockup-animate {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* --- Email input focus --- */
+.email-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px hsla(12, 76%, 48%, 0.15);
+}
+
+.email-input::placeholder {
+  color: var(--color-text-muted);
+}

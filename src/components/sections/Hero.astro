@@ -1,0 +1,12 @@
+---
+import { AnimatedHero } from '../ui/animated-hero.tsx'
+---
+
+<section class="relative overflow-hidden bg-[var(--color-bg)] pt-32 pb-16 md:pt-40 md:pb-24 lg:pb-32" aria-labelledby="hero-heading">
+  <!-- Subtle warm radial gradient backdrop -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_20%_20%,_hsla(36,60%,55%,0.08),_transparent)]" aria-hidden="true"></div>
+
+  <div class="relative px-5 md:px-10">
+    <AnimatedHero client:load />
+  </div>
+</section>

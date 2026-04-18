@@ -1,0 +1,78 @@
+---
+import '../styles/global.css'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/dm-sans'
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonical, ogImage = '/og-image.png' } = Astro.props;
+const siteUrl = import.meta.env.SITE || 'https://miregal.app';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical ?? siteUrl} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical ?? siteUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
+
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MirEgal",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Rezepte sammeln, gemeinsam entscheiden, eine Einkaufsliste.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+
+  <title>{title}</title>
+</head>
+<body class="antialiased">
+  <slot />
+
+  <!-- Scroll reveal observer — single lightweight script -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.classList.add('revealed');
+            observer.unobserve(el);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -80px 0px', threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-fade').forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

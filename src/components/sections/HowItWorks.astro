@@ -1,0 +1,72 @@
+---
+const steps = [
+  {
+    num: '1',
+    titleDe: 'Speichern',
+    titleEn: 'Save',
+    descDe: 'Importiere jedes Rezept von Instagram, TikTok oder einem Screenshot. Die KI extrahiert die Zutaten automatisch.',
+    descEn: 'Import any recipe from Instagram, TikTok, or a screenshot. AI extracts the ingredients automatically.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  },
+  {
+    num: '2',
+    titleDe: 'Einigen',
+    titleEn: 'Agree',
+    descDe: 'Teile Rezepte mit deinem Partner. Swipt gemeinsam durch und matched auf eure Favoriten.',
+    descEn: 'Share recipes with your partner. Swipe through together and match on your favorites.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+  },
+  {
+    num: '3',
+    titleDe: 'Einkaufen',
+    titleEn: 'Shop',
+    descDe: 'Ein Tipp — eine Einkaufsliste für die ganze Woche. Keine Duplikate. Fertig.',
+    descEn: 'One tap — one grocery list for the whole week. No duplicates. Done.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="m16 10-4 4-4-4"/></svg>`,
+  },
+];
+---
+
+<section class="bg-[var(--color-bg-alt)] py-16 md:py-20 lg:py-24" aria-labelledby="how-heading">
+  <div class="mx-auto max-w-[var(--container-max-width)] px-5 md:px-10">
+
+    <!-- Eyebrow + Title -->
+    <div class="reveal mb-12 text-center md:mb-16">
+      <p class="mb-3 font-[var(--font-family-body)] text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-primary)] md:text-[13px]">
+        <span data-de="So funktioniert's" data-en="How It Works">So funktioniert's</span>
+      </p>
+      <h2 id="how-heading" class="font-[var(--font-family-display)] text-2xl font-semibold leading-[1.2] tracking-[-.01em] text-[var(--color-text-primary)] md:text-[2.25rem]">
+        <span data-de="Gefunden. Geeinigt. Gekocht." data-en="Saved. Agreed. Cooked.">Gefunden. Geeinigt. Gekocht.</span>
+      </h2>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+
+      <!-- Horizontal connector (desktop only) -->
+      <div class="pointer-events-none absolute top-[72px] right-[calc(16.67%+12px)] left-[calc(16.67%+12px)] hidden h-px border-t-2 border-dashed border-[var(--color-border)] md:block" aria-hidden="true"></div>
+
+      {steps.map((step, i) => (
+        <div class="reveal relative rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-md)] md:p-8" style={`animation-delay: ${i * 120}ms`}>
+
+          <!-- Step number -->
+          <div class="mb-5 flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-light)] font-[var(--font-family-display)] text-2xl font-bold text-[var(--color-primary)]">
+              {step.num}
+            </span>
+            <div class="text-[var(--color-primary)]" set:html={step.icon} />
+          </div>
+
+          <h3 class="mb-3 font-[var(--font-family-display)] text-xl font-semibold text-[var(--color-text-primary)] md:text-2xl">
+            <span data-de={step.titleDe} data-en={step.titleEn}>{step.titleDe}</span>
+          </h3>
+
+          <p class="font-[var(--font-family-body)] text-base leading-relaxed text-[var(--color-text-secondary)]">
+            <span data-de={step.descDe} data-en={step.descEn}>{step.descDe}</span>
+          </p>
+        </div>
+      ))}
+
+    </div>
+  </div>
+</section>

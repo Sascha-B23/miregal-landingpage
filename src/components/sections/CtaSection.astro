@@ -1,0 +1,61 @@
+---
+import EmailCapture from '../islands/EmailCapture.tsx'
+---
+
+<section id="cta" class="bg-[var(--color-bg-alt)] py-20 md:py-28 lg:py-36" aria-labelledby="cta-heading">
+  <div class="mx-auto max-w-[600px] px-5 text-center md:px-10">
+
+    <h2 id="cta-heading" class="reveal font-[var(--font-family-display)] text-[2rem] font-bold leading-[1.1] tracking-[-.02em] text-[var(--color-text-primary)] md:text-[3rem]">
+      <span data-de="Abendessen ohne Drama." data-en="Dinner without drama.">Abendessen ohne Drama.</span>
+    </h2>
+
+    <p class="reveal mt-5 font-[var(--font-family-body)] text-lg leading-relaxed text-[var(--color-text-secondary)] md:mt-6 md:text-xl" style="animation-delay: 80ms">
+      <span data-de="Rezepte sammeln. Gemeinsam entscheiden. Eine Liste. Fertig." data-en="Save recipes. Agree together. One list. Done.">Rezepte sammeln. Gemeinsam entscheiden. Eine Liste. Fertig.</span>
+    </p>
+
+    <!-- App Store badges -->
+    <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-10" style="animation-delay: 160ms">
+      <a
+        href="#"
+        id="cta-footer-appstore"
+        data-cta="footer-appstore"
+        class="inline-flex min-h-[52px] items-center gap-3 rounded-[var(--radius-md)] bg-[var(--color-text-primary)] px-6 py-3 text-white transition-all duration-[150ms] ease-out hover:scale-[1.03] hover:brightness-125 md:min-h-[56px]"
+        aria-label="Download on the App Store"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.1 7.13 7.19 8.82 7.17C10.1 7.15 11.32 8.04 12.11 8.04C12.91 8.04 14.37 6.96 15.92 7.13C16.57 7.16 18.39 7.39 19.56 9.04C19.47 9.1 17.39 10.28 17.41 12.79C17.44 15.79 20.06 16.82 20.09 16.83C20.07 16.89 19.67 18.27 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" fill="currentColor"/>
+        </svg>
+        <div class="text-left">
+          <div class="text-[10px] font-normal leading-tight opacity-80" data-de="Laden im" data-en="Download on the">Laden im</div>
+          <div class="text-sm font-semibold leading-tight">App Store</div>
+        </div>
+      </a>
+      <a
+        href="#"
+        id="cta-footer-playstore"
+        data-cta="footer-playstore"
+        class="inline-flex min-h-[52px] items-center gap-3 rounded-[var(--radius-md)] bg-[var(--color-text-primary)] px-6 py-3 text-white transition-all duration-[150ms] ease-out hover:scale-[1.03] hover:brightness-125 md:min-h-[56px]"
+        aria-label="Get it on Google Play"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734c0-.382.218-.72.548-.894L3.61 1.814ZM14.5 12.707l2.55 2.55-8.97 5.1 6.42-7.65ZM17.71 10.12l2.96 1.686a1 1 0 0 1 0 1.738L17.71 15.23l-2.83-3.23 2.83-2.88ZM8.08 3.643l8.97 5.1-2.55 2.55-6.42-7.65Z" fill="currentColor"/>
+        </svg>
+        <div class="text-left">
+          <div class="text-[10px] font-normal leading-tight opacity-80" data-de="Jetzt bei" data-en="Get it on">Jetzt bei</div>
+          <div class="text-sm font-semibold leading-tight">Google Play</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Divider -->
+    <div class="reveal mx-auto my-8 h-px w-16 bg-[var(--color-border)] md:my-10" style="animation-delay: 200ms"></div>
+
+    <!-- Email capture -->
+    <div class="reveal" style="animation-delay: 240ms">
+      <p class="mb-4 font-[var(--font-family-body)] text-sm text-[var(--color-text-muted)]">
+        <span data-de="Oder sichere dir frühen Zugang:" data-en="Or get early access:">Oder sichere dir frühen Zugang:</span>
+      </p>
+      <EmailCapture client:visible />
+    </div>
+  </div>
+</section>

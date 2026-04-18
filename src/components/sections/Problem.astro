@@ -1,0 +1,64 @@
+---
+const oldWayItems = [
+  { emoji: '📱', de: 'Rezepte verstreut über Instagram, TikTok, Screenshots und Links', en: 'Recipes scattered across Instagram, TikTok, screenshots, and links' },
+  { emoji: '🤷', de: 'Jeden Abend: „Was essen wir?" — Keine Antwort', en: 'Every evening: "What are we eating?" — No answer' },
+  { emoji: '📝', de: 'Einkaufsliste? Doppelt geschrieben oder vergessen', en: 'Grocery list? Written twice or forgotten' },
+  { emoji: '😤', de: 'Ein Wiederholfehler, keine Lösung in Sicht', en: 'A recurring problem with no solution in sight' },
+];
+
+const newWayItems = [
+  { emoji: '✅', de: 'Alle Rezepte an einem Ort — automatisch extrahiert', en: 'All recipes in one place — automatically extracted' },
+  { emoji: '💚', de: 'Gemeinsam entscheiden — schnell, spielerisch, fair', en: 'Decide together — fast, playful, fair' },
+  { emoji: '🛒', de: 'Eine Liste, keine Duplikate, ein Tipp', en: 'One list, no duplicates, one tap' },
+  { emoji: '😌', de: 'Weniger Drama. Mehr Abendessen.', en: 'Less drama. More dinner.' },
+];
+---
+
+<section class="bg-[var(--color-bg)] py-16 md:py-20 lg:py-24" aria-labelledby="problem-heading">
+  <div class="mx-auto max-w-[var(--container-max-width)] px-5 md:px-10">
+
+    <!-- Eyebrow + Title -->
+    <div class="reveal mb-10 text-center md:mb-14">
+      <p class="mb-3 font-[var(--font-family-body)] text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-primary)] md:text-[13px]">
+        <span data-de="Das Problem" data-en="The Problem">Das Problem</span>
+      </p>
+      <h2 id="problem-heading" class="font-[var(--font-family-display)] text-2xl font-semibold leading-[1.2] tracking-[-.01em] text-[var(--color-text-primary)] md:text-[2.25rem]">
+        <span data-de="Zusammen kochen, getrennt planen." data-en="You cook together. You plan apart.">Zusammen kochen, getrennt planen.</span>
+      </h2>
+    </div>
+
+    <!-- Comparison columns -->
+    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+
+      <!-- Old Way -->
+      <div class="reveal rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border)] bg-[var(--color-bg-alt)] p-5 md:p-6" style="animation-delay: 0ms">
+        <h3 class="mb-5 font-[var(--font-family-display)] text-lg font-semibold text-[var(--color-text-muted)] md:text-xl">
+          <span data-de="Der alte Weg" data-en="The old way">Der alte Weg</span>
+        </h3>
+        <ul class="space-y-4">
+          {oldWayItems.map((item) => (
+            <li class="flex items-start gap-3 text-[var(--color-text-secondary)]">
+              <span class="mt-0.5 text-lg leading-none" aria-hidden="true">{item.emoji}</span>
+              <span class="font-[var(--font-family-body)] text-base leading-relaxed" data-de={item.de} data-en={item.en}>{item.de}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- New Way -->
+      <div class="reveal rounded-[var(--radius-lg)] border-l-4 border-[var(--color-primary)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-sm)] md:p-6" style="animation-delay: 80ms">
+        <h3 class="mb-5 font-[var(--font-family-display)] text-lg font-semibold text-[var(--color-text-primary)] md:text-xl">
+          <span data-de="Mit MirEgal" data-en="With MirEgal">Mit MirEgal</span>
+        </h3>
+        <ul class="space-y-4">
+          {newWayItems.map((item) => (
+            <li class="flex items-start gap-3 text-[var(--color-text-primary)]">
+              <span class="mt-0.5 text-lg leading-none" aria-hidden="true">{item.emoji}</span>
+              <span class="font-[var(--font-family-body)] text-base leading-relaxed" data-de={item.de} data-en={item.en}>{item.de}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
